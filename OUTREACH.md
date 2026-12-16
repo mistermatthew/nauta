@@ -1,0 +1,34 @@
+# Who we have invited
+
+Nauta Project wants the people and groups who built open AI to work in one place. This page lists everyone we
+have invited, what we asked each of them, and what happened next, so that anyone can see who knows about the
+project and who has actually joined.
+
+**Being listed here means only that we wrote to them. It implies no endorsement, participation or opinion on
+their part.** Status changes only when they say so. Anyone listed can ask to be removed. Replies are quoted or
+summarized only with the sender's permission.
+
+Status key: *invited* (no answer yet) · *replied* · *joined* (and in what role) · *declined*.
+
+## Invited
+| Date | Who | What we asked | Where | Status |
+|---|---|---|---|---|
+| 2026-12-16 | LocalScore (Mozilla Builders) | Whether our results can feed their hardware database instead of duplicating it | [public discussion](https://github.com/cjpais/LocalScore/discussions/52) | invited |
+| 2026-12-16 | ISTA-DASLab (GSQ-RCO quantizations) | Which reference to use when measuring their K builds on an 8 GB card | [public discussion](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/discussions/68) | invited |
+| 2026-12-16 | EleutherAI | Criticism of the replication and statistics rules | email | invited |
+| 2026-12-16 | Authors of FreeToken (UC Berkeley, UT Austin) | Whether their approach runs on AMD/Vulkan, and what to measure on this hardware | email | invited |
+| 2026-12-16 | Qwen team (Alibaba Cloud) | A reference configuration for evaluating Qwen4-35B-A3B | email | invited |
+| 2026-12-16 | Latam-GPT (CENIA) | Guidance on Spanish evaluation for small quantized models | email | invited |
+| 2026-12-16 | Mozilla.ai (cq) | How our result records could be expressed in cq | email | invited |
+| 2026-12-16 | Authors of HybriMoE (Peking University) | A technical question on expert caching with a Vulkan backend | email | invited |
+| 2026-12-16 | Authors of InferGen | Whether their compiler could target GGUF/llama.cpp and Vulkan | email | invited |
+| 2026-12-16 | Nous Research | Whether Hermes Agent could be a reference harness; criticism of AGENTS.md | email | invited |
+| 2026-12-16 | LAION | Which mistakes to expect in the first months of an open research community | email | invited |
+
+## Open invitations to everyone
+- Maintainers and working-group leads: [open call](https://github.com/nauta-project/nauta/discussions/1).
+- Criticism of the design: [RFC 0001](rfcs/0001-infrastructure.md).
+- Hugging Face forum thread: [Show and Tell](https://discuss.huggingface.co/t/nauta-project-replicated-measurements-of-local-llm-inference-on-modest-hardware-kit-first-results-replications-wanted/193926).
+
+## Joined
+Nobody yet. One node (the founder's). The rest of the world is missing.

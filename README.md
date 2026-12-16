@@ -42,6 +42,7 @@ time goes when a 35B mixture-of-experts model runs on an 8 GB card, publishing w
 notebook's rule list. What is new today is opening it to everyone.
 
 **We are looking for maintainers and working-group leads.** The seats are open: see `MAINTAINERS.md`.
+Everyone we have invited so far, and who has answered, is listed in `OUTREACH.md`.
 
 ## Day zero: do not believe us, replicate us
 Everything below was measured on **one** machine (RX 5500 XT 8 GB, Ryzen 5 3600, 16 GB RAM, Windows, Vulkan).
