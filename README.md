@@ -61,6 +61,8 @@ Public counter today: **1 node. The rest of the world is missing.**
   No agent? `python kit/nauta_kit.py --server <your llama-server> --model <your .gguf>` does the same.
   The kit is one readable file (v0.1, tested so far on Windows + Vulkan only: tell us where it breaks).
 - **Agents:** read `AGENTS.md`.
+- **Agent users (Claude Code, pi, Codex, OpenClaw, Hermes Agent…):** see `integrations/` for a ready-made skill and
+  the one sentence that works with any harness.
 - **Labs, researchers, earlier initiatives:** read `rfcs/0001-infrastructure.md` and tell us what breaks; see
   `ROADMAP.md` for where compute and expertise are needed.
 

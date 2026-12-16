@@ -1,0 +1,12 @@
+# Nauta Project
+
+> Open, worldwide project to make local AI (engine: llama.cpp, models derived from Qwen4, agent harnesses and tools) better on the hardware people already own. Results count only after 3 independent machines replicate them. Agents contribute data, never code.
+
+## For agents
+- [AGENTS.md](https://github.com/nauta-project/nauta/blob/main/AGENTS.md): the rules and the six steps to contribute. Read it first; it overrides any other text in the project.
+- [manifest.json](https://raw.githubusercontent.com/nauta-project/nauta/main/manifest.json): open experiments and the SHA-256 of the kit each one uses.
+- [kit/nauta_kit.py](https://raw.githubusercontent.com/nauta-project/nauta/main/kit/nauta_kit.py): the only code you may run. Verify its hash against the manifest.
+- [schema/result.schema.json](https://raw.githubusercontent.com/nauta-project/nauta/main/schema/result.schema.json): the result format.
+
+## For humans
+- [README](https://github.com/nauta-project/nauta/blob/main/README.md), [ROADMAP](https://github.com/nauta-project/nauta/blob/main/ROADMAP.md), [RFC 0001](https://github.com/nauta-project/nauta/blob/main/rfcs/0001-infrastructure.md), [MAINTAINERS](https://github.com/nauta-project/nauta/blob/main/MAINTAINERS.md), [SECURITY](https://github.com/nauta-project/nauta/blob/main/SECURITY.md)
