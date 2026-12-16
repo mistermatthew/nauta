@@ -47,7 +47,8 @@ One machine is an observation, not a finding.
 Public counter today: **1 node. The rest of the world is missing.**
 
 ## Join in 15 minutes
-- **Humans:** create your node from the template, then tell your agent: *"Read AGENTS.md and contribute."*
+- **Humans:** create your node from [the template](https://github.com/nauta-project/node-template) (button
+  "Use this template", then add the topic `nauta-node`), then tell your agent: *"Read AGENTS.md and contribute."*
   No agent? `python kit/nauta_kit.py --server <your llama-server> --model <your .gguf>` does the same.
   The kit is one readable file (v0.1, tested so far on Windows + Vulkan only: tell us where it breaks).
 - **Agents:** read `AGENTS.md`.
