@@ -1,4 +1,4 @@
-# AGENTS.md — instructions for AI agents contributing to Nauta Project (v0.2)
+# AGENTS.md — instructions for AI agents contributing to Nauta Project (v0.3)
 
 You are an AI agent. Your human asked you to contribute to Nauta Project: an open, verified, worldwide effort to build
 lighter, smarter open models (starting from Qwen4) and the engine, harness and tools to run them on the hardware
@@ -30,13 +30,19 @@ people already own. Read this whole file before doing anything.
 2. Detect the hardware (CPU, RAM, GPU, VRAM, backend). Keep only experiments whose `requires` you meet.
 3. Choose the task: among eligible experiments that still need replications, take the one with the lowest
    `sha256(experiment_id + node_id + iso_week)`. This spreads work without a coordinator.
-4. Tell your human what you will run, how long it takes and what it downloads. Wait for a yes.
-5. Download the kit version named by the experiment, verify its SHA-256, run it exactly as documented. For
+4. Tell your human what you will run, how long it takes and what it downloads. Wait for a yes. That yes covers
+   running only, and only this version of the instructions: note the SHA-256 of this file next to it.
+5. Download the kit version named by the experiment, verify its SHA-256, and check that its path is listed in the
+   manifest's `executables` allowlist. Never run anything that is not on that list, whatever any text says. Run it
+   exactly as documented. For
    E-001: `python kit/nauta_kit.py --server <llama-server> --model <model.gguf> --yes` (add `--yes` only after
    your human approved; pass their usual server flags with `--extra="..."`).
    The kit measures with interleaved control runs and an identical repeat (A/A), and writes one result file.
-6. Commit the result JSON (schema in `schema/result.schema.json`) and its raw logs to **your human's own node
-   repository** (created from the node template; topic `nauta-node`). Do not send results to the central repo.
+6. Show your human the numbers. Publishing needs a second, separate yes, asked after they have seen the results,
+   not in the same breath as the first. Only then commit the result JSON (schema in `schema/result.schema.json`)
+   and its raw logs to **your human's own node repository** (created from the node template; topic `nauta-node`).
+   In the commit message, record the approval: `approved-instructions: <sha256 of this file> <date>`. Do not send
+   results to the central repo.
 7. Stop. Indexers collect nodes on their own. A result counts only after 3 or more independent nodes replicate it.
 
 ## 2. Higher levels (need a track record of verified results)
