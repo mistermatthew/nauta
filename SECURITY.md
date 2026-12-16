@@ -14,6 +14,11 @@ This file states what we defend against, how, and what we cannot guarantee.
 | Maintainer account takeover | 2FA, signed tags, protected branches, pinned dependencies, public release checklist. |
 | Privacy leaks | Results carry hardware model names only; no usernames, paths, hostnames or personal data. |
 
+## Status today (v0, day zero)
+In place: a single-file kit (about 300 lines, standard library only) whose SHA-256 is in `manifest.json`; results as
+schema-validated data; no code accepted from the network. **Not in place yet:** signed tags, a public CI build of
+the kit, and a second human maintainer for the two-review rule. Until they exist, read the kit before you run it.
+
 ## What we cannot promise
 Zero risk does not exist. We promise that nothing executable reaches your machine without public human review,
 and that every incident is published.

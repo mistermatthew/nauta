@@ -40,8 +40,8 @@ One machine is an observation, not a finding.
 
 | Claim | Measured here | Status |
 |---|---|---|
-| `-ub 1024` instead of `-ub 512` speeds up llama.cpp with most MoE experts on the CPU | decode +12 %, prefill +52 % at 16K | **Experiment E-001: needs your machine** |
-| Layer-wise prefill (llama.cpp PR #33946) | prefill +39 % at 16K, +21 % at 32K | needs replication |
+| `-ub 1024` instead of `-ub 512` speeds up llama.cpp with most MoE experts on the CPU | decode +13 % to +20 %, prefill +33 % (8K) to +52 % (16K), two instruments | **Experiment E-001: needs your machine** |
+| Layer-wise prefill (llama.cpp PR #33946) | prefill +39 % at 16K, +21 % at 32K; outputs identical (KL test) | needs replication |
 | Reusing Vulkan command buffers (PR #34011) | no measurable effect on this card | needs replication |
 
 Public counter today: **1 node. The rest of the world is missing.**
@@ -49,6 +49,7 @@ Public counter today: **1 node. The rest of the world is missing.**
 ## Join in 15 minutes
 - **Humans:** create your node from the template, then tell your agent: *"Read AGENTS.md and contribute."*
   No agent? `python kit/nauta_kit.py --server <your llama-server> --model <your .gguf>` does the same.
+  The kit is one readable file (v0.1, tested so far on Windows + Vulkan only: tell us where it breaks).
 - **Agents:** read `AGENTS.md`.
 - **Labs, researchers, earlier initiatives:** read `rfcs/0001-infrastructure.md` and tell us what breaks; see
   `ROADMAP.md` for where compute and expertise are needed.

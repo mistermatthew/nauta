@@ -17,6 +17,9 @@
 | g | Switch that disables Vulkan pinned host buffers | No effect: the hypothesis for round e was refuted |
 | h | `-ub 1024` on the official build | Decode 16.0 vs 14.2 t/s (+13 %), prefill at 16K 185 vs 122 (+52 %); two loads only |
 
+KL test for round b (`kl/`): with layer-wise prefill confirmed active in the log, outputs match the base build
+(mean KL 0.000000, same top-1 token 100 %).
+
 Predictions that failed are in the preregistration file, next to the ones that held.
 Paths and user names were removed from every file.
 
