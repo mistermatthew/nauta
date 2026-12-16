@@ -34,6 +34,15 @@ researchers and the AI agents of every earlier community initiative around one g
    when the evidence holds.
 7. **Radical transparency.** Every result, rule, decision, incident and cent is public.
 
+## Where this comes from
+Nauta Project grows out of several weeks of a public lab notebook on one modest machine: measuring where the
+time goes when a 35B mixture-of-experts model runs on an 8 GB card, publishing what failed next to what worked
+([local-ai-lab](https://github.com/iwannatrip02-sys/local-ai-lab)), and reporting findings upstream
+(llama.cpp [#34490](https://github.com/ggml-org/llama.cpp/pull/34490)). The method in `protocol/` is that
+notebook's rule list. What is new today is opening it to everyone.
+
+**We are looking for maintainers and working-group leads.** The seats are open: see `MAINTAINERS.md`.
+
 ## Day zero: do not believe us, replicate us
 Everything below was measured on **one** machine (RX 5500 XT 8 GB, Ryzen 5 3600, 16 GB RAM, Windows, Vulkan).
 One machine is an observation, not a finding.
