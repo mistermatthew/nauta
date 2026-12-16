@@ -24,6 +24,11 @@ Status key: *invited* (no answer yet) · *replied* · *joined* (and in what role
 | 2026-12-16 | Authors of InferGen | Whether their compiler could target GGUF/llama.cpp and Vulkan | email | invited |
 | 2026-12-16 | Nous Research | Whether Hermes Agent could be a reference harness; criticism of AGENTS.md | email | invited |
 | 2026-12-16 | LAION | Which mistakes to expect in the first months of an open research community | email | invited |
+| 2026-12-16 | OpenBMB (MiniCPM) | Whether an independent replication of their MiniCPM5 GGUF on an 8 GB AMD card is useful | email | invited |
+| 2026-12-16 | Kyutai | Criticism of the replication rules | email | invited |
+| 2026-12-16 | Ai2 (Allen Institute for AI) | What to record so that agent evaluations from different machines stay comparable | email | invited |
+| 2026-12-16 | Masakhane | Advice on evaluating under-served languages on small quantized models | email | invited |
+| 2026-12-16 | Open Source Collective | Whether the project fits them as fiscal host for an open ledger | email | invited |
 
 ## Open invitations to everyone
 - Maintainers and working-group leads: [open call](https://github.com/nauta-project/nauta/discussions/1).
