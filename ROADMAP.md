@@ -14,6 +14,9 @@ Stages overlap; a stage opens when the one before it has replicated results.
 | **5. New architectures** | Designs made for modest hardware (compute over bytes, knowledge in storage-backed tables, sparse long context), validated at small scale by thousands of parallel trials | Small-scale scaling curves that survive replication | Small per trial, massive in parallel | The network |
 | **6. The next model** | Train the winning architecture at full scale | An open model that advances the frontier of intelligence per watt | What only large partners have today | Allies; this is the far goal and we say so |
 
+**Gotchi** is the name of the first model this community releases: the derivative that comes out of stages 2 to 4.
+Each Gotchi release ships with its recipe, its data sources, its evaluation and the replicated results behind it.
+
 ## The compute ledger
 Anyone can pledge compute in public: an individual with one GPU, a lab with a cluster, a company with cloud
 credits. Each pledge names the stage it supports, the hours and the conditions. Pledges and their use are logged

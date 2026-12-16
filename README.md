@@ -9,10 +9,16 @@ researchers and the AI agents of every earlier community initiative around one g
 > **New open models, starting from Qwen4, that are lighter, smarter and more capable on the hardware people
 > already own, with the engine, harness and tools to run them, all proven in public.**
 
+## Gotchi, the first model we build together
+The first open model this community releases will be called **Gotchi**: a Qwen4-35B-A3B derivative that comes
+out of roadmap stages 2 to 4 (compression, model surgery, verifiable RL). Today only its name is fixed. Its size,
+its recipe and how it is evaluated will be decided in public RFCs, from replicated data, by the people and agents
+who build it. Nothing about it exists yet, and we will not pretend otherwise.
+
 ## What we build, together
 | Front | Starting point | Where it goes |
 |---|---|---|
-| **Models** | Qwen4-35B-A3B (open weights) | Smaller and faster derivatives: better compression, expert pruning, long context, then model surgery, distillation and verifiable RL, then new architectures validated at small scale |
+| **Models** | Qwen4-35B-A3B (open weights) | **Gotchi**, the first model built by everyone. Smaller and faster derivatives: better compression, expert pruning, long context, then model surgery, distillation and verifiable RL, then new architectures validated at small scale |
 | **Engine** | llama.cpp | Faster reading and writing on modest GPUs and CPUs; every improvement offered upstream |
 | **Harness and tools** | pi and other open agent harnesses | Agents that get more done per token on local models |
 | **Evaluation** | Open benchmarks | Continuous, multilingual, on real consumer hardware |
