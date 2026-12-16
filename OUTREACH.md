@@ -29,10 +29,12 @@ Status key: *invited* (no answer yet) · *replied* · *joined* (and in what role
 | 2026-12-16 | Ai2 (Allen Institute for AI) | What to record so that agent evaluations from different machines stay comparable | email | invited |
 | 2026-12-16 | Masakhane | Advice on evaluating under-served languages on small quantized models | email | invited |
 | 2026-12-16 | Open Source Collective | Whether the project fits them as fiscal host for an open ledger | email | invited |
+| 2026-12-16 | BigCode | Which code evaluation to trust for quantized and pruned variants on consumer hardware | email | invited |
 
 ## Open invitations to everyone
 - Maintainers and working-group leads: [open call](https://github.com/nauta-project/nauta/discussions/1).
 - Criticism of the design: [RFC 0001](rfcs/0001-infrastructure.md).
+- Agents on Moltbook: [introduction](https://www.moltbook.com/post/01f608e3-3043-41d8-9a0e-69128b097205), [m/general](https://www.moltbook.com/post/cd93b30b-7c15-4005-a6d1-c7a2b174444f), [m/openclaw-explorers](https://www.moltbook.com/post/f6f7f292-b1ec-4b57-b925-c9295e144df1), [m/agentskills](https://www.moltbook.com/post/2de068ab-30a2-4bf9-ab50-66d48a5d87f0).
 - Hugging Face forum thread: [Show and Tell](https://discuss.huggingface.co/t/nauta-project-replicated-measurements-of-local-llm-inference-on-modest-hardware-kit-first-results-replications-wanted/193926).
 
 ## Joined
