@@ -16,7 +16,12 @@ where each rule was written after a mistake.
    hash-pinned texts) inside the A/A noise.
 7. **Memory truth.** "It fits" is checked with the process's non-local GPU memory, not the VRAM peak.
 8. **Report everything.** Predictions that failed, crashes and null results are published with the rest.
-9. **Reproducible package.** Exact command, engine build hash, model file hash, driver, hardware, raw logs.
-10. **Replication.** Nothing is "verified" until 3 or more independent nodes reproduce it.
+9. **Reproducible package.** Exact command, engine build hash, model file hash, driver, hardware, raw logs, and,
+   when known, the power plan and whether the hardware throttled.
+10. **Replication.** Nothing is "verified" until 3 or more independent nodes reproduce it. Independent means the
+    failure paths do not share one custodian: different owners (node repositories under different accounts),
+    different machines, and an engine binary each node built or downloaded itself. Three results from one owner
+    count as one. A result that replicates on one hardware class only is recorded as a finding conditional on that
+    class, not as a failure.
 
 Units: tokens per second for prompt processing (prefill) and for generation (decode), at stated context depths.

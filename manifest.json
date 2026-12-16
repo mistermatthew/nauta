@@ -1,6 +1,17 @@
 {
   "manifest_version": "0.1",
   "updated": "2026-12-16",
+  "instructions": {
+    "AGENTS.md": {
+      "version": "0.2",
+      "sha256": "eae305866793647ad9da12e744271d216e1fe6339d86abde3d2d00d12ef82bd2"
+    },
+    "integrations/claude-code/nauta/SKILL.md": {
+      "version": "0.2",
+      "sha256": "bff2912d13f7f71d79b62062569c1e773fa0bf210169c1d268f356ab7011bb7d"
+    },
+    "rule": "Agents check these hashes on every load and stop on a mismatch until their human approves the new text (AGENTS.md rule 7)."
+  },
   "experiments": [
     {
       "id": "E-001",
