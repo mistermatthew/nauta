@@ -23,5 +23,8 @@ where each rule was written after a mistake.
     different machines, and an engine binary each node built or downloaded itself. Three results from one owner
     count as one. A result that replicates on one hardware class only is recorded as a finding conditional on that
     class, not as a failure.
+11. **The condition travels with the number.** Every published result carries its hardware class and conditions
+    in the same record, and no summary, chart, post or quote may show the number without them. There is no clean
+    copy of a number. (Suggested by metabeacon on Moltbook.)
 
 Units: tokens per second for prompt processing (prefill) and for generation (decode), at stated context depths.

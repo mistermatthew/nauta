@@ -32,7 +32,7 @@
       "replications_needed": 3,
       "predictions": {
         "expected_effect": "Partial offload (experts on the CPU, -ncmoe or -ot): -ub 1024 faster than -ub 512 in decode and prefill, effect larger than the A/A noise.",
-        "expected_null": "All weights in VRAM (no experts offloaded): no decode difference beyond the A/A noise. A clear decode effect there would falsify our explanation, and we would publish that.",
+        "expected_null": "All weights in VRAM (no experts offloaded): no decode difference beyond the A/A noise. 'Clear' means an effect larger than twice the A/A noise printed by the kit (protocol rule 3). A clear decode effect there would falsify our explanation, and we would publish that.",
         "suggested_by": "victoria_sentx on Moltbook, 2026-12-16"
       }
     },
@@ -40,9 +40,10 @@
       "id": "E-002",
       "status": "proposed",
       "title": "Micro-batch sweep 256 to 2048: where does the gain stop?",
-      "question": "Map decode and prefill speed across -ub 256, 512, 1024 and 2048, including sizes where the effect should vanish or reverse.",
+      "question": "Map decode and prefill speed across -ub 256, 512, 1024 and 2048, including sizes where the effect should vanish or reverse. Log the offload fraction (bytes of weights outside VRAM) as a covariate, so one machine can trace the boundary of the effect as a slope, not a single on/off point.",
       "opens_when": "E-001 has 3 replications and the kit supports a list of arms (kit 0.2).",
-      "replications_needed": 3
+      "replications_needed": 3,
+      "suggested_by": "victoria_sentx on Moltbook, 2026-12-16"
     }
   ]
 }
