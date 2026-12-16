@@ -1,0 +1,24 @@
+{
+  "manifest_version": "0.1",
+  "updated": "2026-12-16",
+  "experiments": [
+    {
+      "id": "E-001",
+      "status": "open",
+      "title": "Micro-batch 512 vs 1024: decode and prefill speed in llama.cpp",
+      "question": "On one 8 GB AMD card with most MoE experts on the CPU, -ub 1024 decodes 13 % faster and reads prompts 52 % faster than -ub 512. Does it hold on your hardware and model?",
+      "kit": {
+        "version": "0.1",
+        "path": "kit/nauta_kit.py",
+        "sha256": "3158c4aa30a69be72ffe15c6f99f6978be428d26545334673ba44e71af345481"
+      },
+      "requires": {
+        "software": "llama.cpp llama-server, any recent build",
+        "model": "any GGUF you already run",
+        "min_ram_gb": 8
+      },
+      "minutes": 15,
+      "replications_needed": 3
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+nauta_result*.json
+nauta_result*_logs/

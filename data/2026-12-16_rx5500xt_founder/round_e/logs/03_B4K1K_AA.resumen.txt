@@ -1,0 +1,2 @@
+0.06.586.722 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.12.249.010 W ggml_vulkan: Failed to allocate pinned memory

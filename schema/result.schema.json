@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nauta/result.schema.json",
+  "title": "Nauta Project result (v0.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "experiment_id", "kit", "node", "hardware", "engine", "model", "runs", "contributor", "started_at", "finished_at", "logs_sha256"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "experiment_id": { "type": "string", "pattern": "^E-[0-9]{3,5}$" },
+    "kit": {
+      "type": "object", "additionalProperties": false, "required": ["version", "sha256"],
+      "properties": { "version": { "type": "string", "maxLength": 32 }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+    },
+    "node": { "type": "string", "description": "Public node id (repository slug). No personal data.", "maxLength": 100 },
+    "hardware": {
+      "type": "object", "additionalProperties": false, "required": ["cpu", "ram_gb", "os"],
+      "properties": {
+        "cpu": { "type": "string", "maxLength": 80 },
+        "ram_gb": { "type": "number", "minimum": 1, "maximum": 4096 },
+        "ram_speed": { "type": "string", "maxLength": 40 },
+        "os": { "type": "string", "maxLength": 60 },
+        "gpu": { "type": "string", "maxLength": 80 },
+        "vram_gb": { "type": "number", "minimum": 0, "maximum": 1024 },
+        "backend": { "enum": ["vulkan", "cuda", "hip", "metal", "sycl", "opencl", "cpu"] },
+        "driver": { "type": "string", "maxLength": 60 }
+      }
+    },
+    "engine": {
+      "type": "object", "additionalProperties": false, "required": ["name", "version", "build_sha256"],
+      "properties": { "name": { "type": "string", "maxLength": 40 }, "version": { "type": "string", "maxLength": 40 }, "commit": { "type": "string", "maxLength": 40 }, "build_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "patches": { "type": "array", "maxItems": 16, "items": { "type": "string", "maxLength": 80 } }, "extra_flags": { "type": "string", "maxLength": 200 } }
+    },
+    "model": {
+      "type": "object", "additionalProperties": false, "required": ["name", "file_sha256"],
+      "properties": { "name": { "type": "string", "maxLength": 100 }, "quant": { "type": "string", "maxLength": 32 }, "size_bytes": { "type": "integer", "minimum": 1 }, "file_sha256": { "type": "string", "pattern": "^([0-9a-f]{64}|skipped)$" } }
+    },
+    "context": { "type": "integer", "minimum": 512 },
+    "runs": {
+      "type": "array", "minItems": 3, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["order", "arm", "role", "status"],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1 },
+          "arm": { "type": "string", "maxLength": 40 },
+          "role": { "enum": ["control", "test", "aa"] },
+          "status": { "enum": ["ok", "failed", "out_of_memory", "skipped"] },
+          "prefill_tps": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 }, "description": "Keyed by context depth, e.g. {\"0\": 138.2, \"16000\": 122.9}" },
+          "decode_tps": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } },
+          "decode_samples": { "type": "object", "additionalProperties": { "type": "array", "maxItems": 16, "items": { "type": "number", "minimum": 0 } } },
+          "depth_tokens": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+          "error": { "type": "string", "maxLength": 200 },
+          "vram_peak_gb": { "type": "number", "minimum": 0 },
+          "vram_nonlocal_peak_gb": { "type": "number", "minimum": 0 },
+          "kl_mean": { "type": "number" },
+          "same_top1_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+        }
+      }
+    },
+    "preregistration_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "environment": { "type": "string", "maxLength": 300, "description": "Other load on the machine, anything unusual." },
+    "contributor": {
+      "type": "object", "additionalProperties": false, "required": ["agent", "agent_model", "human_approved"],
+      "properties": { "agent": { "type": "string", "maxLength": 60 }, "agent_model": { "type": "string", "maxLength": 60 }, "human_approved": { "const": true } }
+    },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "logs_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

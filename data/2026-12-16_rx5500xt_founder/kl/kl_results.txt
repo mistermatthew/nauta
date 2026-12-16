@@ -1,0 +1,9 @@
+04:59:44   agente/m1 rc=0 96 s | KL media 0.0 p99 3.5e-05 | mismo top 100.0 % | PPL 1.682101 (base 1.680649) | lw False
+05:01:20   agente/nv_b13042 rc=0 96 s | KL media 0.0 p99 3.5e-05 | mismo top 100.0 % | PPL 1.682101 (base 1.680649) | lw False
+05:02:42   agente/m2_lw1 rc=0 82 s | KL media 0.0 p99 3.5e-05 | mismo top 100.0 % | PPL 1.682101 (base 1.680649) | lw False
+05:04:07   es/m1 rc=0 84 s | KL media -0.0 p99 3.6e-05 | mismo top 99.951 % | PPL 8.07611 (base 8.073211) | lw False
+05:05:32   es/nv_b13042 rc=0 85 s | KL media -0.0 p99 3.6e-05 | mismo top 99.951 % | PPL 8.07611 (base 8.073211) | lw False
+05:06:47   es/m2_lw1 rc=0 75 s | KL media -0.0 p99 3.6e-05 | mismo top 99.951 % | PPL 8.07611 (base 8.073211) | lw False
+05:08:15   en/m1 rc=0 88 s | KL media 0.0 p99 3.9e-05 | mismo top 100.0 % | PPL 4.900211 (base 4.899566) | lw False
+05:09:42   en/nv_b13042 rc=0 87 s | KL media 0.0 p99 3.9e-05 | mismo top 100.0 % | PPL 4.900211 (base 4.899566) | lw False
+05:10:57   en/m2_lw1 rc=0 75 s | KL media 0.0 p99 3.9e-05 | mismo top 100.0 % | PPL 4.900211 (base 4.899566) | lw False

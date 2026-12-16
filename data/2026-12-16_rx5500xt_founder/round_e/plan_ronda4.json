@@ -1,0 +1,84 @@
+{
+  "_nota": "F12 RONDA 1e (16-dic madrugada): la mejor lectura combinada: prellenado por grupos (#33946) + -ub 1024, frente a b13042 con -ub 1024.",
+  "version": "f12-r1e-2026-12-16",
+  "medicion": {
+    "calentamiento_n": 256,
+    "l0_reps": 2,
+    "tokens_l0": 512,
+    "e0r_reps": 3,
+    "e0r_n": 256,
+    "e0r_prompt_indice": 0,
+    "n_escribir_profundidad": 128,
+    "repeticiones_en_cache": 2,
+    "tokens_profundidad": {
+      "d16": 16000,
+      "d32": 32000
+    },
+    "muestreo_vram_s": 3,
+    "vram_otros_max_gb": 1.5,
+    "_vram_otros": "No es una prueba sensible a la VRAM (B0 usa el auto-ajuste); se admite el escritorio de dia y la VRAM ocupada queda anotada en cada fila.",
+    "vram_satura_gb": 7.7,
+    "tope_min": {
+      "p16": 11,
+      "p32": 17
+    },
+    "est_min": {
+      "p16": 5.0,
+      "p32": 7.8,
+      "precalentar": 2.5
+    },
+    "tope_total_min": 60
+  },
+  "perfiles": {
+    "p16": [
+      "d16"
+    ],
+    "p32": [
+      "d16",
+      "d32"
+    ]
+  },
+  "precalentar": "B4K1K",
+  "secuencia": [
+    {
+      "n": 1,
+      "config": "B4K1K",
+      "perfil": "p16",
+      "papel": "control",
+      "nota": "apertura"
+    },
+    {
+      "n": 2,
+      "config": "M2LW1_1K",
+      "perfil": "p16",
+      "papel": "prueba",
+      "nota": "grupo 1 + ub 1024"
+    },
+    {
+      "n": 3,
+      "config": "B4K1K_AA",
+      "perfil": "p16",
+      "papel": "aa",
+      "nota": "A/A"
+    },
+    {
+      "n": 4,
+      "config": "M2LW1_1K",
+      "perfil": "p16",
+      "papel": "prueba",
+      "nota": "repeticion"
+    },
+    {
+      "n": 5,
+      "config": "B4K1K",
+      "perfil": "p16",
+      "papel": "control",
+      "nota": "cierre"
+    }
+  ],
+  "extra": [],
+  "prerregistro": {
+    "_regla": "Escrito el 16-dic 05:00 antes de cualquier dato con ub 1024 en b13042 o motor-2.",
+    "E": "Con ub 1024 el control ya sube la mitad de veces (M06: +29 % de lectura), asi que la ventaja relativa del prellenado por grupos baja: M2LW1_1K frente a B4K1K l16 +5..+20 %. Mejor lectura absoluta de la noche: M2LW1_1K l16 >= 175 t/s. Escribir: ub 1024 costo -5 % en M06; aqui |d| frente a su control < 3 %. Fracaso de la combinacion: memoria no local > 0,5 GiB, fallo de carga o l16 por debajo de M2LW1 con ub 512 (ronda b)."
+  }
+}

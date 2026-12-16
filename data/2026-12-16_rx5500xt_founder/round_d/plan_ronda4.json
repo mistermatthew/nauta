@@ -1,0 +1,84 @@
+{
+  "_nota": "F12 RONDA 1d (16-dic madrugada, M-G contexto largo): el prellenado por grupos (#33946, motor-2) a 16K y 32K frente a b13042 con -b 4096; tambien escribir a 32K. Pedido de Andres: ampliar contexto manteniendo la velocidad.",
+  "version": "f12-r1d-2026-12-16",
+  "medicion": {
+    "calentamiento_n": 256,
+    "l0_reps": 2,
+    "tokens_l0": 512,
+    "e0r_reps": 3,
+    "e0r_n": 256,
+    "e0r_prompt_indice": 0,
+    "n_escribir_profundidad": 128,
+    "repeticiones_en_cache": 2,
+    "tokens_profundidad": {
+      "d16": 16000,
+      "d32": 32000
+    },
+    "muestreo_vram_s": 3,
+    "vram_otros_max_gb": 1.5,
+    "_vram_otros": "No es una prueba sensible a la VRAM (B0 usa el auto-ajuste); se admite el escritorio de dia y la VRAM ocupada queda anotada en cada fila.",
+    "vram_satura_gb": 7.7,
+    "tope_min": {
+      "p16": 11,
+      "p32": 17
+    },
+    "est_min": {
+      "p16": 5.0,
+      "p32": 7.8,
+      "precalentar": 2.5
+    },
+    "tope_total_min": 60
+  },
+  "perfiles": {
+    "p16": [
+      "d16"
+    ],
+    "p32": [
+      "d16",
+      "d32"
+    ]
+  },
+  "precalentar": "B4K",
+  "secuencia": [
+    {
+      "n": 1,
+      "config": "B4K",
+      "perfil": "p32",
+      "papel": "control",
+      "nota": "apertura"
+    },
+    {
+      "n": 2,
+      "config": "M2LW1",
+      "perfil": "p32",
+      "papel": "prueba",
+      "nota": "grupo 1"
+    },
+    {
+      "n": 3,
+      "config": "B4K_AA",
+      "perfil": "p32",
+      "papel": "aa",
+      "nota": "A/A"
+    },
+    {
+      "n": 4,
+      "config": "M2LW1",
+      "perfil": "p32",
+      "papel": "prueba",
+      "nota": "repeticion"
+    },
+    {
+      "n": 5,
+      "config": "B4K",
+      "perfil": "p32",
+      "papel": "control",
+      "nota": "cierre"
+    }
+  ],
+  "extra": [],
+  "prerregistro": {
+    "_regla": "Escrito el 16-dic 04:55, despues de ver M2LW1 +39 % en l16 (ronda b, una carga) y ANTES de cualquier dato a 32K.",
+    "M-G": "Si la subida por PCIe es el freno, la ganancia de M2LW1 crece con la longitud del tramo: l32 >= l16 en porcentaje (prediccion l32 +40..+70 %). Si l32 gana menos que l16, el freno a 32K es la atencion (cuadratica en las 11 capas de atencion completa), no la subida. Escribir a 32K (e32) sin cambio: |d| < 3 %."
+  }
+}

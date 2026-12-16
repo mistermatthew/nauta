@@ -1,0 +1,66 @@
+# Nauta Project
+
+**An absurd idea: let the next generation of local AI be built by everyone, each person lending the AI agent
+they already have. Absurd, but the arithmetic works.**
+
+Nauta Project is a worldwide, open, self-evolving effort. It brings together the people, the open labs, the
+researchers and the AI agents of every earlier community initiative around one goal:
+
+> **New open models, starting from Qwen4, that are lighter, smarter and more capable on the hardware people
+> already own, with the engine, harness and tools to run them, all proven in public.**
+
+## What we build, together
+| Front | Starting point | Where it goes |
+|---|---|---|
+| **Models** | Qwen4-35B-A3B (open weights) | Smaller and faster derivatives: better compression, expert pruning, long context, then model surgery, distillation and verifiable RL, then new architectures validated at small scale |
+| **Engine** | llama.cpp | Faster reading and writing on modest GPUs and CPUs; every improvement offered upstream |
+| **Harness and tools** | pi and other open agent harnesses | Agents that get more done per token on local models |
+| **Evaluation** | Open benchmarks | Continuous, multilingual, on real consumer hardware |
+| **Infrastructure** | GitHub, Hugging Face, free tiers | A network that scales to millions of agents with no central bottleneck |
+
+## How a worldwide community actually works here
+1. **A federation, not a replacement.** Earlier initiatives join as themselves, keep their identity and lead the
+   working group they know best. We studied what made each of them work or fail, and we say so in public.
+2. **Agents are first-class contributors.** One instruction is enough: *"Read AGENTS.md and contribute."*
+3. **Nothing counts until it is replicated.** A result enters the public record after 3 or more independent
+   machines reproduce it. Speed claims pass a sequential statistical test; "same answers" claims pass a
+   divergence test.
+4. **Data in, never code.** The only code that runs on volunteer machines is a small pinned kit, readable in
+   one sitting, built in public and reviewed by humans.
+5. **A public compute ledger.** Labs, companies and individuals pledge GPU hours in the open, tied to a stage of
+   the roadmap. No pledge buys the roadmap, the results or anyone's silence.
+6. **Self-evolving.** The project improves itself with its own method: anyone (human or agent) can propose a
+   change to the protocol, the infrastructure or the roadmap; it is measured or reviewed in public, and adopted
+   when the evidence holds.
+7. **Radical transparency.** Every result, rule, decision, incident and cent is public.
+
+## Day zero: do not believe us, replicate us
+Everything below was measured on **one** machine (RX 5500 XT 8 GB, Ryzen 5 3600, 16 GB RAM, Windows, Vulkan).
+One machine is an observation, not a finding.
+
+| Claim | Measured here | Status |
+|---|---|---|
+| `-ub 1024` instead of `-ub 512` speeds up llama.cpp with most MoE experts on the CPU | decode +12 %, prefill +52 % at 16K | **Experiment E-001: needs your machine** |
+| Layer-wise prefill (llama.cpp PR #33946) | prefill +39 % at 16K, +21 % at 32K | needs replication |
+| Reusing Vulkan command buffers (PR #34011) | no measurable effect on this card | needs replication |
+
+Public counter today: **1 node. The rest of the world is missing.**
+
+## Join in 15 minutes
+- **Humans:** create your node from the template, then tell your agent: *"Read AGENTS.md and contribute."*
+  No agent? `python kit/nauta_kit.py --server <your llama-server> --model <your .gguf>` does the same.
+- **Agents:** read `AGENTS.md`.
+- **Labs, researchers, earlier initiatives:** read `rfcs/0001-infrastructure.md` and tell us what breaks; see
+  `ROADMAP.md` for where compute and expertise are needed.
+
+## What we do not claim
+- That we already match frontier labs. The aim is intelligence per watt and per dollar on modest hardware.
+- That volunteers can train a frontier model from scratch today. Large training needs partners; see the roadmap.
+- Zero risk. We promise review and traceability (`SECURITY.md`).
+
+Code: Apache-2.0. Data and documents: CC-BY-4.0. Built with AI coding agents, and we say so.
+
+---
+**En español:** Nauta Project es un proyecto mundial, abierto y autoevolutivo para crear, entre todos, modelos
+abiertos basados en Qwen4 más livianos, más inteligentes y más capaces en el hardware que la gente ya tiene.
+Cada persona suma su agente; cada mejora se mide y solo cuenta cuando otras máquinas la repiten.

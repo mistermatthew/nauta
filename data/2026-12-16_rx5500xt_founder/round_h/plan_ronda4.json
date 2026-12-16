@@ -1,0 +1,63 @@
+{
+  "_nota": "F12 RONDA 1h (16-dic 07:35): E-M6, -ub 1024 en el oficial b12973 frente a B0. Solo 2 cargas por la hora (limite 08:00): indicio, no veredicto.",
+  "version": "f12-r1h-2026-12-16",
+  "medicion": {
+    "calentamiento_n": 256,
+    "l0_reps": 2,
+    "tokens_l0": 512,
+    "e0r_reps": 3,
+    "e0r_n": 256,
+    "e0r_prompt_indice": 0,
+    "n_escribir_profundidad": 128,
+    "repeticiones_en_cache": 2,
+    "tokens_profundidad": {
+      "d16": 16000,
+      "d32": 32000
+    },
+    "muestreo_vram_s": 3,
+    "vram_otros_max_gb": 1.5,
+    "_vram_otros": "No es una prueba sensible a la VRAM (B0 usa el auto-ajuste); se admite el escritorio de dia y la VRAM ocupada queda anotada en cada fila.",
+    "vram_satura_gb": 7.7,
+    "tope_min": {
+      "p16": 11,
+      "p32": 17
+    },
+    "est_min": {
+      "p16": 5.0,
+      "p32": 7.8,
+      "precalentar": 2.5
+    },
+    "tope_total_min": 60
+  },
+  "perfiles": {
+    "p16": [
+      "d16"
+    ],
+    "p32": [
+      "d16",
+      "d32"
+    ]
+  },
+  "precalentar": "B0",
+  "secuencia": [
+    {
+      "n": 1,
+      "config": "UB1K",
+      "perfil": "p16",
+      "papel": "prueba",
+      "nota": "ub 1024"
+    },
+    {
+      "n": 2,
+      "config": "B0",
+      "perfil": "p16",
+      "papel": "control",
+      "nota": "cierre"
+    }
+  ],
+  "extra": [],
+  "prerregistro": {
+    "_regla": "Escrito el 16-dic 07:35 (PRERREGISTRO_RONDA1.md, anexo 3) antes del dato.",
+    "E-M6": "UB1K e0r +8..+14 % frente a B0 si ub 1024 es la causa del +12 % de la ronda e; |d| < 3 %: no lo es en b12973."
+  }
+}

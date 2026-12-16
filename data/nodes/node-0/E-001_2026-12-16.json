@@ -1,0 +1,148 @@
+{
+ "schema_version": "0.1",
+ "experiment_id": "E-001",
+ "kit": {
+  "version": "0.1",
+  "sha256": "3158c4aa30a69be72ffe15c6f99f6978be428d26545334673ba44e71af345481"
+ },
+ "node": "nauta-project-node-0",
+ "hardware": {
+  "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+  "ram_gb": 15.9,
+  "os": "Windows 11",
+  "gpu": "Radeon RX 5500 XT",
+  "backend": "vulkan",
+  "vram_gb": 8.0
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "12973",
+  "commit": "59b716523",
+  "build_sha256": "fd2a127789a53b5e45139e0f590cff856a985c2b6abd19c2d6c5df35178309b3",
+  "extra_flags": "-fa off --load-mode auto --lazy-mode on --reasoning-budget 1024 -t 12 --cache-ram 0 --no-webui"
+ },
+ "model": {
+  "name": "Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+  "size_bytes": 12954108000,
+  "file_sha256": "cce1a248ac223b741c02c8acb73d50686ce45b9fd2f6ee803a97900217272569"
+ },
+ "context": 65536,
+ "runs": [
+  {
+   "order": 1,
+   "arm": "ub512",
+   "role": "control",
+   "status": "ok",
+   "prefill_tps": {
+    "8000": 199.99
+   },
+   "decode_tps": {
+    "0": 14.218,
+    "8000": 12.503
+   },
+   "decode_samples": {
+    "0": [
+     13.256,
+     14.218,
+     14.632
+    ],
+    "8000": [
+     11.966,
+     13.04
+    ]
+   },
+   "depth_tokens": {
+    "8000": 6485
+   }
+  },
+  {
+   "order": 2,
+   "arm": "ub1024",
+   "role": "test",
+   "status": "ok",
+   "prefill_tps": {
+    "8000": 244.13
+   },
+   "decode_tps": {
+    "0": 17.222,
+    "8000": 14.301
+   },
+   "decode_samples": {
+    "0": [
+     14.466,
+     17.222,
+     17.266
+    ],
+    "8000": [
+     14.022,
+     14.58
+    ]
+   },
+   "depth_tokens": {
+    "8000": 6485
+   }
+  },
+  {
+   "order": 3,
+   "arm": "ub512",
+   "role": "aa",
+   "status": "ok",
+   "prefill_tps": {
+    "8000": 183.34
+   },
+   "decode_tps": {
+    "0": 14.571,
+    "8000": 12.647
+   },
+   "decode_samples": {
+    "0": [
+     12.267,
+     14.571,
+     14.821
+    ],
+    "8000": [
+     12.352,
+     12.941
+    ]
+   },
+   "depth_tokens": {
+    "8000": 6485
+   }
+  },
+  {
+   "order": 4,
+   "arm": "ub1024",
+   "role": "test",
+   "status": "ok",
+   "prefill_tps": {
+    "8000": 245.23
+   },
+   "decode_tps": {
+    "0": 17.338,
+    "8000": 14.255
+   },
+   "decode_samples": {
+    "0": [
+     14.615,
+     17.338,
+     17.384
+    ],
+    "8000": [
+     13.838,
+     14.673
+    ]
+   },
+   "depth_tokens": {
+    "8000": 6485
+   }
+  }
+ ],
+ "contributor": {
+  "agent": "Claude Code",
+  "agent_model": "claude-fable-5-2",
+  "human_approved": true
+ },
+ "started_at": "2026-12-16T13:00:28Z",
+ "finished_at": "2026-12-16T13:07:01Z",
+ "logs_sha256": "d8168aff3fdc41683c5ca41dedfce1d1e7e5a7d1eb2154b44244bc342c524473"
+}

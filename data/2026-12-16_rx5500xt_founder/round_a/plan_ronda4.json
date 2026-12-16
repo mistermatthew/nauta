@@ -1,0 +1,99 @@
+{
+  "_nota": "F12 RONDA 1a (16-dic-2026 madrugada): D2 (fusiones Vulkan apagadas) y E-M2 (PR #34011 sobre b12973, motor-1). Prerregistro: F12_motor/experimentos/PRERREGISTRO_RONDA1.md.",
+  "version": "f12-r1a-2026-12-16",
+  "medicion": {
+    "calentamiento_n": 256,
+    "l0_reps": 2,
+    "tokens_l0": 512,
+    "e0r_reps": 3,
+    "e0r_n": 256,
+    "e0r_prompt_indice": 0,
+    "n_escribir_profundidad": 128,
+    "repeticiones_en_cache": 2,
+    "tokens_profundidad": {
+      "d16": 16000,
+      "d32": 32000
+    },
+    "muestreo_vram_s": 3,
+    "vram_otros_max_gb": 1.5,
+    "_vram_otros": "No es una prueba sensible a la VRAM (B0 usa el auto-ajuste); se admite el escritorio de dia y la VRAM ocupada queda anotada en cada fila.",
+    "vram_satura_gb": 7.7,
+    "tope_min": {
+      "p16": 11,
+      "p32": 17
+    },
+    "est_min": {
+      "p16": 5.0,
+      "p32": 7.8,
+      "precalentar": 2.5
+    },
+    "tope_total_min": 60
+  },
+  "perfiles": {
+    "p16": [
+      "d16"
+    ],
+    "p32": [
+      "d16",
+      "d32"
+    ]
+  },
+  "precalentar": "B0",
+  "secuencia": [
+    {
+      "n": 1,
+      "config": "B0",
+      "perfil": "p16",
+      "papel": "control",
+      "nota": "apertura"
+    },
+    {
+      "n": 2,
+      "config": "FUS0",
+      "perfil": "p16",
+      "papel": "prueba",
+      "nota": "fusiones apagadas"
+    },
+    {
+      "n": 3,
+      "config": "M1",
+      "perfil": "p16",
+      "papel": "prueba",
+      "nota": "PR #34011"
+    },
+    {
+      "n": 4,
+      "config": "B0_AA",
+      "perfil": "p16",
+      "papel": "aa",
+      "nota": "A/A"
+    },
+    {
+      "n": 5,
+      "config": "M1",
+      "perfil": "p16",
+      "papel": "prueba",
+      "nota": "repeticion"
+    },
+    {
+      "n": 6,
+      "config": "FUS0",
+      "perfil": "p16",
+      "papel": "prueba",
+      "nota": "repeticion"
+    },
+    {
+      "n": 7,
+      "config": "B0",
+      "perfil": "p16",
+      "papel": "control",
+      "nota": "cierre"
+    }
+  ],
+  "extra": [],
+  "prerregistro": {
+    "_regla": "Escrito el 16-dic 03:30 (PRERREGISTRO_RONDA1.md) antes de cualquier dato.",
+    "D2": "FUS0 >= 3 % peor en e0r: GPU limitada por lanzamientos; |d| < 1,5 %: no; entre medias: no concluyente",
+    "E-M2": "M1 e0r +4..+8 %; fracaso < +3 % o KL fuera del A/A (e12_kld.py)"
+  }
+}
