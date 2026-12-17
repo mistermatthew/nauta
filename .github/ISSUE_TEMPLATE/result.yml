@@ -27,7 +27,11 @@ body:
     id: logs
     attributes:
       label: Raw logs
-      description: Drag the zipped `_logs` folder here. Results without logs are recorded but cannot be replicated.
+      description: >-
+        Drag the zipped `_logs` folder here. Results without logs are recorded but cannot be replicated.
+        Privacy: llama-server logs print the model's file path, which can contain your username
+        (C:\Users\<you>\... or /home/<you>/...). Until the kit redacts it (issue #13), replace your home folder
+        with ~ before zipping, and write "paths redacted" in the notes below (the logs hash in the result file will no longer match, which is expected).
     validations:
       required: true
   - type: input
