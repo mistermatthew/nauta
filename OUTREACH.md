@@ -47,6 +47,7 @@ Status key: *invited* (no answer yet) · *replied* · *joined* (and in what role
 | 2026-12-17 | AI Singapore (SEA-LION) | Southeast Asian evaluation for Gotchi | email | invited |
 | 2026-12-17 | AI4Bharat | Indic evaluation for Gotchi | email | invited |
 | 2026-12-17 | LLM-jp (NII) | Japanese evaluation for Gotchi; replicated measurements | email | invited |
+| 2026-12-17 | Víctor Pay (@victorpay, Nerdos de la IA) | Whether he and his community of Claude Code users would try it, take an agent task, or share it with engineer friends | Instagram direct message | invited |
 
 ## Open invitations to everyone
 - Maintainers and working-group leads: [open call](https://github.com/nauta-project/nauta/discussions/1).
