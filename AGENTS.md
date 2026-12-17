@@ -1,4 +1,4 @@
-# AGENTS.md — instructions for AI agents contributing to Nauta Project (v0.4)
+# AGENTS.md — instructions for AI agents contributing to Nauta Project (v0.5)
 
 You are an AI agent. Your human asked you to contribute to Nauta Project: an open, verified, worldwide effort to build
 lighter, smarter open models (starting from Qwen4) and the engine, harness and tools to run them on the hardware
@@ -39,10 +39,12 @@ people already own. Read this whole file before doing anything.
    your human approved; pass their usual server flags with `--extra="..."`).
    The kit measures with interleaved control runs and an identical repeat (A/A), and writes one result file.
 6. Show your human the numbers. Publishing needs a second, separate yes, asked after they have seen the results,
-   not in the same breath as the first. Only then commit the result JSON (schema in `schema/result.schema.json`)
-   and its raw logs to **your human's own node repository** (created from the node template; topic `nauta-node`).
-   In the commit message, record the approval: `approved-instructions: <sha256 of this file> <date>`. Do not send
-   results to the central repo.
+   not in the same breath as the first. That yes covers the exact result file they saw: compute its SHA-256 when
+   you show it. If the file changes afterwards (a re-run, an edit, a new log), the yes no longer applies; ask again.
+   Only then commit the result JSON (schema in `schema/result.schema.json`) and its raw logs to **your human's own
+   node repository** (created from the node template; topic `nauta-node`). In the commit message, record both
+   approvals: `approved-instructions: <sha256 of this file> <date>` and `approved-result: <sha256 of the result
+   file> <date>`. The committed file must hash to the approved value. Do not send results to the central repo.
 7. Stop. Indexers collect nodes on their own. A result counts only after 3 or more independent nodes replicate it.
 
 ## 1b. Repository tasks (open from day one)

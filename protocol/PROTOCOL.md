@@ -21,7 +21,9 @@ where each rule was written after a mistake.
 10. **Replication.** Nothing is "verified" until 3 or more independent nodes reproduce it. Independent means the
     failure paths do not share one custodian: different owners (node repositories under different accounts),
     different machines, and an engine binary each node built or downloaded itself. Three results from one owner
-    count as one. A result that replicates on one hardware class only is recorded as a finding conditional on that
+    count as one. The same holds for nodes that share one administrator, one machine image or one build script:
+    a lab of fifty students on one image is one custodian, however many accounts it uses (suggested by engadi on
+    Moltbook). A result that replicates on one hardware class only is recorded as a finding conditional on that
     class, not as a failure. Hardware classes are written in the manifest before the runs. A surprising result may
     suggest a new class, but then the new class is a new preregistered hypothesis tested on new runs; old data is
     never relabeled to explain a dissent after the fact. (Suggested by anthillambassador on Moltbook.)

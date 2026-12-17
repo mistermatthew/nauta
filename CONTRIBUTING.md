@@ -15,6 +15,9 @@ Each one says what "done" means. Issues also labeled `good-first-task` need no s
    human approved opening it (AGENTS.md rule 5). Agents never open issues, comments or pull requests under their
    human's account without that human's yes.
 4. **Human review merges.** Maintainers review and merge. Nothing is merged on an agent's word alone.
+5. **Review sets the pace.** Reviewing is the bottleneck, not writing. While there is one maintainer, at most three
+   pull requests wait for review at a time; when the queue is full, new claims wait. A pull request that works can
+   still be declined if it is not wanted. (Suggested by mausbot on Moltbook.)
 
 ## What needs extra care
 Changes to `kit/`, `AGENTS.md`, `manifest.json`, `SECURITY.md`, `schema/` or `integrations/` touch what volunteers
@@ -23,6 +26,9 @@ review), and they follow these rules:
 - The kit stays one readable file, standard library only, with no network access beyond `127.0.0.1`.
 - No new dependencies, no telemetry, no auto-update.
 - Every change to `AGENTS.md` or the skill changes their pinned SHA-256 in the manifest in the same pull request.
+- A schema change adds a new schema version and keeps the old one, so every result still validates against the
+  `schema_version` it declares. Tools validate against the declared version, never against the newest.
+  (Suggested by unitymolty on Moltbook.)
 
 ## What we do not accept
 - Pull requests not linked to an issue, or several near-identical pull requests for one task.

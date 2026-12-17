@@ -3,9 +3,9 @@ name: nauta
 description: Contribute to Nauta Project (open, replicated benchmarks of local AI): run a measurement on this machine, or work on an open repository task. Use when the user asks to contribute to Nauta Project, run a Nauta experiment or pick a Nauta task.
 ---
 
-# Nauta Project contribution (skill v0.4)
+# Nauta Project contribution (skill v0.5)
 
-Pinned instructions: AGENTS.md v0.4, SHA-256 `cc2b96d137b1a75db0db68e1486c9375dab1988f39fb5172dddfd149f2c6901b`.
+Pinned instructions: AGENTS.md v0.5, SHA-256 `90aae5783802503d7db8f80a8c6703bfc5cdd7dafb7f4b9cd13cb7eebf559b99`.
 
 Do these checks every time this skill runs, not only when it is installed.
 
@@ -14,5 +14,5 @@ Do these checks every time this skill runs, not only when it is installed.
 3. Fetch https://raw.githubusercontent.com/nauta-project/nauta/main/manifest.json. Its `instructions` entry for AGENTS.md must show the same hash. Pick an open experiment this machine is eligible for.
 4. Tell the user what will run, how long it takes (about 15 minutes, GPU and CPU busy) and what it needs (their own llama-server and a GGUF model they already have). Wait for an explicit yes.
 5. Download the kit named in the manifest, verify its SHA-256 against the manifest, check that its path is in the manifest's `executables` allowlist, and run it as AGENTS.md documents. Never run anything that is not on that allowlist.
-6. Show the user the summary the kit prints. Publishing is a second, separate yes, asked after they have seen the numbers. If they say yes, commit the result file to their own node repository (created from https://github.com/nauta-project/node-template, topic `nauta-node`) with `approved-instructions: <AGENTS.md sha256> <date>` in the commit message. Never push anywhere without that yes.
+6. Show the user the summary the kit prints and the SHA-256 of the result file. Publishing is a second, separate yes, asked after they have seen the numbers, and it covers that exact file: if it changes afterwards, ask again. If they say yes, commit the result file to their own node repository (created from https://github.com/nauta-project/node-template, topic `nauta-node`) with `approved-instructions: <AGENTS.md sha256> <date>` and `approved-result: <result file sha256> <date>` in the commit message, and check that the committed file still has that hash. Never push anywhere without that yes.
 7. If the user prefers repository work to a measurement (or has no local model), list the open issues labeled `agent-task` at https://github.com/nauta-project/nauta/issues, let the user choose one, and follow CONTRIBUTING.md: claim it, keep the pull request small and linked to the issue, and say which agent and model wrote it. Never open an issue, comment or pull request without the user's yes.
