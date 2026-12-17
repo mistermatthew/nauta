@@ -31,6 +31,46 @@ Compute for phases C and D comes from donated time. We have applied to TPU Resea
 Developer Program, and invited decentralized-training groups. Every pledge is logged in public and never buys
 roadmap, results or silence (ROADMAP.md, "The compute ledger").
 
+## The frontier track (open research, v0, 17 December 2026)
+Gotchi is meant to be a whole agent: its model, its engine, its harness and its tools. The long-term aim is the
+intelligence of today's closed frontier models on modest hardware, with excellent speed and depth. That is an aim,
+not a claim. Every step is measured against the same published suite (#20), and the remaining gap is published per
+benchmark.
+
+| Milestone | What it means |
+|---|---|
+| **E1** | Beat Qwen4-35B-A3B **as it actually runs on modest hardware** (2-3 bit files) in reasoning, useful context and speed |
+| **E2** | Match **full** Qwen4-35B-A3B (BF16) in reasoning and useful context, with a fraction of the fast memory |
+| **E3** | Match the best open models on agent tasks, with knowledge on disk and context the model manages itself |
+| **E4** | Close the gap with closed frontier models |
+
+What the evidence says so far (research notes, not results):
+- **Knowledge stored in weights costs bytes.** Controlled studies put it at about 2 bits per parameter. More knowledge
+  in less fast memory has to live outside the dense weights (tables on the SSD, retrieval) or come from distilling
+  better open teachers.
+- **Qwen4-35B-A3B already declares 1M native context.** The open problems are whether that context stays useful at
+  depth, and how to fit it on modest hardware.
+- **New open bases arrived in the last weeks, and they change the starting point:**
+  - a ternary 27B in about 6 GB;
+  - a 15B MoE with 2.5B active parameters;
+  - an adaptive-looping adapter for Qwen4.
+
+  Every claim about them is their authors', unreplicated. Replicating them is a first job for the network.
+
+| Line | First experiment (preregistered, cheap) |
+|---|---|
+| Bases per hardware class | [#26](https://github.com/nauta-project/nauta/issues/26) |
+| Useful long context | Indexer budget sweep [#27](https://github.com/nauta-project/nauta/issues/27); trained context management [#29](https://github.com/nauta-project/nauta/issues/29) |
+| Depth | Adaptive looping: replicate and port to llama.cpp [#28](https://github.com/nauta-project/nauta/issues/28) |
+| Knowledge outside the weights | Table precision, community tables, retrieval [#30](https://github.com/nauta-project/nauta/issues/30) |
+| The Nauta engine | Context memory across VRAM, RAM and SSD on every OS, and a cheaper sparse-attention indexer: a design note is being written |
+| The harness | Based on pi, light, adapted to each model: a design note is being written |
+
+Two rules for this track:
+- **Teachers and data:** only open teachers and data whose licenses allow it, checked file by file. Never outputs of
+  closed models whose terms forbid training competing models.
+- **The word "frontier"** is used only for what has been replicated, with its conditions attached.
+
 ## Where you can start today
 | Workstream | First tasks | Who it needs |
 |---|---|---|
