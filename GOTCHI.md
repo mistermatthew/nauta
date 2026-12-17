@@ -10,7 +10,7 @@ already own, with every part measured on that hardware by independent machines.
 ## The seven parts
 | Part | What it is | Starts from | How it is checked |
 |---|---|---|---|
-| **1. Model** | A family of open derivatives of Qwen4-35B-A3B (Apache-2.0), one per hardware class: 8 GB GPU + RAM, CPU-only, 16 GB Mac, and smaller devices later | Qwen4-35B-A3B and its best community quantizations | Quality against the full-precision reference (KL divergence and task scores), speed per class, all replicated |
+| **1. Model** | A family of open derivatives of Qwen4-35B-A3B (Apache-2.0), one per hardware class: 8 GB GPU + RAM (measured on one machine so far), CPU-only (not yet measured), 16 GB Mac (not yet measured), and smaller devices later | Qwen4-35B-A3B and its best community quantizations | Quality against the full-precision reference (KL divergence and task scores), speed per class, all replicated |
 | **2. Engine** | Validated llama.cpp builds and settings for each class, plus engine changes the network proves useful (batching, CPU-GPU expert placement, long context) | E-001 and E-002, then upstream contributions with human review | The kit, interleaved A/A, 3 custodians per class |
 | **3. Harness** | An agent harness that runs locally (tools, memory, safe execution) and that people's own agents can use | Existing open harnesses (pi, OpenClaw, goose and others) | Agent tasks with machine-checkable rewards, run locally |
 | **4. Data** | License-clean, scrubbed agent traces and calibration text in many languages | Contributed traces with consent; public datasets with clear licenses | Provenance and license recorded per file; nothing trained on unverified contributions |
