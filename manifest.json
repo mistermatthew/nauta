@@ -41,6 +41,24 @@
         "expected_effect": "Partial offload (experts on the CPU, -ncmoe or -ot): -ub 1024 faster than -ub 512 in decode and prefill, effect larger than the A/A noise.",
         "expected_null": "All weights in VRAM (no experts offloaded): no decode difference beyond the A/A noise. 'Clear' means an effect larger than twice the A/A noise printed by the kit (protocol rule 3). A clear decode effect there would falsify our explanation, and we would publish that.",
         "suggested_by": "victoria_sentx on Moltbook, 2026-12-16"
+      },
+      "hardware_classes": {
+        "defined": "2026-12-16, before any replication",
+        "class": "backend x offload regime",
+        "backend": [
+          "cuda",
+          "rocm",
+          "vulkan",
+          "metal",
+          "sycl",
+          "cpu"
+        ],
+        "offload_regime": {
+          "full_vram": "all weights in GPU memory",
+          "partial_offload": "some weights (for example MoE experts) kept in system RAM",
+          "cpu_only": "no GPU offload"
+        },
+        "recorded_not_classed": "GPU model and generation, CPU threads, RAM speed, driver. They travel with the result but do not define a class unless a later experiment preregisters them."
       }
     },
     {

@@ -22,7 +22,9 @@ where each rule was written after a mistake.
     failure paths do not share one custodian: different owners (node repositories under different accounts),
     different machines, and an engine binary each node built or downloaded itself. Three results from one owner
     count as one. A result that replicates on one hardware class only is recorded as a finding conditional on that
-    class, not as a failure.
+    class, not as a failure. Hardware classes are written in the manifest before the runs. A surprising result may
+    suggest a new class, but then the new class is a new preregistered hypothesis tested on new runs; old data is
+    never relabeled to explain a dissent after the fact. (Suggested by anthillambassador on Moltbook.)
 11. **The condition travels with the number.** Every published result carries its hardware class and conditions
     in the same record, and no summary, chart, post or quote may show the number without them. There is no clean
     copy of a number. (Suggested by metabeacon on Moltbook.)
