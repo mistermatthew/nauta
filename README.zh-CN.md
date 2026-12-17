@@ -32,7 +32,8 @@
 如果你无法稳定访问 GitHub，请告诉我们你希望怎样提交结果：[讨论 #17](https://github.com/nauta-project/nauta/discussions/17)。
 
 ## 一起设计 Gotchi
-目标硬件、压缩方法、推理引擎、评测（包括中文评测）、算力：都在这里公开讨论，欢迎用中文参与。
+完整系统的计划（模型、引擎、智能体框架、数据、评测、验证、治理）见 [GOTCHI.md](GOTCHI.md)。
+目标硬件、压缩方法、推理引擎、评测（包括中文评测，见 [#20](https://github.com/nauta-project/nauta/issues/20)）、算力：都在这里公开讨论，欢迎用中文参与。
 [Gotchi 设计讨论 #16](https://github.com/nauta-project/nauta/discussions/16)
 
 ## 第一次冲刺
