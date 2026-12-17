@@ -3,12 +3,12 @@
   "updated": "2026-12-16",
   "instructions": {
     "AGENTS.md": {
-      "version": "0.5",
-      "sha256": "90aae5783802503d7db8f80a8c6703bfc5cdd7dafb7f4b9cd13cb7eebf559b99"
+      "version": "0.6",
+      "sha256": "3b21168170a2168b53b1b92b44ef42fee4438be6494eedee6aea19c2d5715ec2"
     },
     "integrations/claude-code/nauta/SKILL.md": {
-      "version": "0.5",
-      "sha256": "658c60b29e66a647c21f0726fb9e1cce4f75bca4ef61e9dcebcc9dd5a125fcd1"
+      "version": "0.6",
+      "sha256": "dd121bb6721405e7c39288f91bcc0515d9360e75c6b562d89e83f061eef14bb0"
     },
     "rule": "Agents check these hashes on every load and stop on a mismatch until their human approves the new text (AGENTS.md rule 7)."
   },
