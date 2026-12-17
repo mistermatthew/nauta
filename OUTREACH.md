@@ -57,4 +57,11 @@ Status key: *invited* (no answer yet) · *replied* · *joined* (and in what role
 ## Joined
 - Dino Vitale (@cha0tik): first independent replication, 2x GTX 1080 Ti (see FOUNDERS.md).
 
+## Contributed in public (not a claim that they joined)
+- John6666 (Hugging Face forum): an E-001 run on a Colab T4, the pinned-memory clue in our own logs, and answers to
+  all six RFC 0001 questions ([post](https://discuss.huggingface.co/t/193926/7)). Not counted as a custodian.
+- Benny Goldstein, Benny Labs Foundation (Hugging Face forum): measurement lessons (A/A first, prefill and decode
+  apart, build flags) and, for Gotchi, counting flipped answers next to KL plus a fixed canary set.
+- SingleSidedPCB (Unsloth Discord): an informal ROCm full-VRAM comparison.
+
 The rest of the world is missing.

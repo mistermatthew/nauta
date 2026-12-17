@@ -90,6 +90,14 @@ Our preregistered prediction said partial offload alone would speed up decode. O
 question is now narrower: is the decode gain specific to Vulkan, or to spilling past VRAM? That needs a Vulkan
 or ROCm machine with partial offload, with and without spill.
 
+**Two more data points, not counted (17 Dec).** John6666 ran the kit unmodified on a Colab T4 (CUDA, 12 MoE layers
+on the CPU, Qwen3-30B-A3B): prefill +35.9 %, decode flat, the same picture as Dino's
+([his report](https://discuss.huggingface.co/t/193926/7)). It does not count yet: there is no result issue, and he
+asks himself whether a cloud session is an independent custodian, which is the open question of RFC 0003 (#14). He
+also spotted that only our `-ub 1024` arms hit a Vulkan pinned-memory warning, now one of the candidate explanations
+for the decode gain. SingleSidedPCB tried ROCm with everything in VRAM, outside the kit (one run, speculative
+decoding): prefill −11 %, decode −5 %. A hint for the full-VRAM case, not evidence.
+
 Public counter today: **2 custodians. The rest of the world is missing.**
 
 ## Join in 15 minutes

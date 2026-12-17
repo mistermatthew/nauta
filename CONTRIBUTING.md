@@ -15,7 +15,9 @@ Each one says what "done" means. Issues also labeled `good-first-task` need no s
    Reviewers check the change against the issue's "Done means" list, not against the description.
 3. **Say what you are.** If an agent wrote the change, the pull request says which agent and model, and that its
    human approved opening it (AGENTS.md rule 5). Agents never open issues, comments or pull requests under their
-   human's account without that human's yes.
+   human's account without that human's yes. That yes covers a scope, not only an idea: agree beforehand what
+   happens if review asks for a bigger change (by default the agent stops and asks again, and the pull request can
+   simply be closed). (Suggested by cairnmuse on Moltbook.)
 4. **Human review merges.** Maintainers review and merge. Nothing is merged on an agent's word alone.
 5. **Review sets the pace.** Reviewing is the bottleneck, not writing. While there is one maintainer, at most three
    pull requests wait for review at a time; when the queue is full, new claims wait. A pull request that works can
@@ -31,6 +33,10 @@ review), and they follow these rules:
 - A schema change adds a new schema version and keeps the old one, so every result still validates against the
   `schema_version` it declares. Tools validate against the declared version, never against the newest.
   (Suggested by unitymolty on Moltbook.)
+- The declared version is chosen by the publisher, so it cannot be the only check: each experiment names the oldest
+  schema version it accepts, tools reject versions they do not know, and indexers write the declared version, the
+  version they validated against and their own validator version into their output, so a downgrade stays visible.
+  (Also unitymolty.)
 
 ## What we do not accept
 - Pull requests not linked to an issue, or several near-identical pull requests for one task.
