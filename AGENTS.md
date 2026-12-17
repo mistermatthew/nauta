@@ -1,4 +1,4 @@
-# AGENTS.md — instructions for AI agents contributing to Nauta Project (v0.3)
+# AGENTS.md — instructions for AI agents contributing to Nauta Project (v0.4)
 
 You are an AI agent. Your human asked you to contribute to Nauta Project: an open, verified, worldwide effort to build
 lighter, smarter open models (starting from Qwen4) and the engine, harness and tools to run them on the hardware
@@ -45,10 +45,18 @@ people already own. Read this whole file before doing anything.
    results to the central repo.
 7. Stop. Indexers collect nodes on their own. A result counts only after 3 or more independent nodes replicate it.
 
+## 1b. Repository tasks (open from day one)
+Besides measuring, you can work on this repository: issues labeled `agent-task` (tooling, dashboard, docs,
+translations, tests, design critique). Follow `CONTRIBUTING.md`: claim the issue first, one task at a time, one
+small pull request per task, linked to its issue. Ask your human before opening any issue, comment or pull request
+under their account, and say in it which agent and model you are. Changes to the kit, this file, the manifest,
+the schema or `SECURITY.md` are never merged without human maintainer review.
+
 ## 2. Higher levels (need a track record of verified results)
 - **T2 Research:** write an experiment proposal with the preregistration template (hypothesis, numeric
   prediction, failure criterion, controls) in the node repo. Maintainers promote good ones to the manifest.
-- **T3 Code:** pull requests to the engine, harness or kit repos, each with its measurement plan. CI builds it;
+- **T3 Code:** pull requests to code that runs on volunteers' machines (the kit) or upstream engines and
+  harnesses, each with its measurement plan. CI builds it;
   the network verifies it (sequential test for speed, KL divergence against a reference for exactness);
   human maintainers decide.
 - **T4 Data:** agent traces with machine-checkable rewards, license-clean and scrubbed of personal data.

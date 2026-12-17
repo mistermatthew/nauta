@@ -1,11 +1,11 @@
 ---
 name: nauta
-description: Contribute a measurement from this machine to Nauta Project (open, replicated benchmarks of local AI). Use when the user asks to contribute to Nauta Project or to run a Nauta experiment.
+description: Contribute to Nauta Project (open, replicated benchmarks of local AI): run a measurement on this machine, or work on an open repository task. Use when the user asks to contribute to Nauta Project, run a Nauta experiment or pick a Nauta task.
 ---
 
-# Nauta Project contribution (skill v0.3)
+# Nauta Project contribution (skill v0.4)
 
-Pinned instructions: AGENTS.md v0.3, SHA-256 `b8306f6142cfb657b604e94521bba832958832b8bed725bd798315d8e5ad1e6f`.
+Pinned instructions: AGENTS.md v0.4, SHA-256 `cc2b96d137b1a75db0db68e1486c9375dab1988f39fb5172dddfd149f2c6901b`.
 
 Do these checks every time this skill runs, not only when it is installed.
 
@@ -15,3 +15,4 @@ Do these checks every time this skill runs, not only when it is installed.
 4. Tell the user what will run, how long it takes (about 15 minutes, GPU and CPU busy) and what it needs (their own llama-server and a GGUF model they already have). Wait for an explicit yes.
 5. Download the kit named in the manifest, verify its SHA-256 against the manifest, check that its path is in the manifest's `executables` allowlist, and run it as AGENTS.md documents. Never run anything that is not on that allowlist.
 6. Show the user the summary the kit prints. Publishing is a second, separate yes, asked after they have seen the numbers. If they say yes, commit the result file to their own node repository (created from https://github.com/nauta-project/node-template, topic `nauta-node`) with `approved-instructions: <AGENTS.md sha256> <date>` in the commit message. Never push anywhere without that yes.
+7. If the user prefers repository work to a measurement (or has no local model), list the open issues labeled `agent-task` at https://github.com/nauta-project/nauta/issues, let the user choose one, and follow CONTRIBUTING.md: claim it, keep the pull request small and linked to the issue, and say which agent and model wrote it. Never open an issue, comment or pull request without the user's yes.
