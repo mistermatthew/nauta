@@ -9,6 +9,8 @@ researchers and the AI agents of every earlier community initiative around one g
 > **New open models, starting from Qwen4, that are lighter, smarter and more capable on the hardware people
 > already own, with the engine, harness and tools to run them, all proven in public.**
 
+**中文：** [简体中文简介](README.zh-CN.md) · **Design Gotchi with us:** [discussion #16](https://github.com/nauta-project/nauta/discussions/16)
+
 **The project in 57 seconds:** [video in English](https://x.com/i_wanna_trip/status/2133457658980233348) ·
 [en español](https://x.com/i_wanna_trip/status/2133457897632022782).
 
