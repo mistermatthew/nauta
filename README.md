@@ -9,6 +9,9 @@ researchers and the AI agents of every earlier community initiative around one g
 > **New open models, starting from Qwen4, that are lighter, smarter and more capable on the hardware people
 > already own, with the engine, harness and tools to run them, all proven in public.**
 
+**The project in 57 seconds:** [video in English](https://x.com/i_wanna_trip/status/2133457658980233348) ·
+[en español](https://x.com/i_wanna_trip/status/2133457897632022782).
+
 **If you want this to exist:** star the repository so others can find it, watch it (Releases) to follow the
 results, and run one measurement or take one task. The first 100 custodians and the first merged pull requests
 are credited permanently as [founding contributors](FOUNDERS.md).
