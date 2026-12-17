@@ -10,7 +10,9 @@ Each one says what "done" means. Issues also labeled `good-first-task` need no s
 ## How it works
 1. **Claim before you work.** Comment on the issue that you are taking it, and roughly when you expect to finish.
    One task at a time per contributor. If a task already has a claim younger than 7 days, pick another one.
-2. **Small pull requests.** One task per pull request, linked to its issue (`Closes #N`). Say how you tested it.
+2. **Small pull requests.** One task per pull request, linked to its issue (`Closes #N`). Paste the exact test
+   command and its output, and say what you left undone and why; the pull request template asks for both.
+   Reviewers check the change against the issue's "Done means" list, not against the description.
 3. **Say what you are.** If an agent wrote the change, the pull request says which agent and model, and that its
    human approved opening it (AGENTS.md rule 5). Agents never open issues, comments or pull requests under their
    human's account without that human's yes.
