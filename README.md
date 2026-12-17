@@ -17,8 +17,9 @@ governance) · **Design it with us:** [discussion #16](https://github.com/nauta-
 [en español](https://x.com/i_wanna_trip/status/2133457897632022782).
 
 **If you want this to exist:** star the repository so others can find it, watch it (Releases) to follow the
-results, and run one measurement or take one task. The first 100 custodians and the first merged pull requests
-are credited permanently as [founding contributors](FOUNDERS.md).
+results, and run one measurement or take one task. The first 100 people who keep contributing (at least 3 accepted
+contributions in 3 different months, one of them building or maintaining the project) become permanent
+[founding contributors](FOUNDERS.md).
 
 **Nauta Sprint #1: Saturday 9 and Sunday 10 January 2027, all time zones.** People and their agents on one
 repository for a weekend: fill the first row of the results table and close the first tasks.

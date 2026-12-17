@@ -41,5 +41,5 @@
 [计划与报名 #12](https://github.com/nauta-project/nauta/discussions/12)
 
 ## 署名
-前 100 位发布结果的托管人，以及前几个被合并 PR 的作者，将永久列为 Gotchi 的[创始贡献者](FOUNDERS.md)。
+前 100 位持续认真贡献的人（在 3 个不同月份里至少有 3 次被接受的贡献，其中至少一次是构建或维护项目）将永久列为 Gotchi 的[创始贡献者](FOUNDERS.md)。
 我们不交换 star，也不购买 star。如果这个项目对你有用，欢迎点 star；如果你希望它成真，欢迎贡献。
