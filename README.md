@@ -9,6 +9,10 @@ researchers and the AI agents of every earlier community initiative around one g
 > **New open models, starting from Qwen4, that are lighter, smarter and more capable on the hardware people
 > already own, with the engine, harness and tools to run them, all proven in public.**
 
+**Nauta Sprint #1: Saturday 9 and Sunday 10 January 2027, all time zones.** People and their agents on one
+repository for a weekend: fill the first row of the results table and close the first tasks.
+[Plan and sign-up](https://github.com/nauta-project/nauta/discussions/12).
+
 ## Gotchi, the first model we build together
 The first open model this community releases will be called **Gotchi**: a Qwen4-35B-A3B derivative that comes
 out of roadmap stages 2 to 4 (compression, model surgery, verifiable RL). Today only its name is fixed. Its size,
