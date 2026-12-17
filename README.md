@@ -9,6 +9,10 @@ researchers and the AI agents of every earlier community initiative around one g
 > **New open models, starting from Qwen4, that are lighter, smarter and more capable on the hardware people
 > already own, with the engine, harness and tools to run them, all proven in public.**
 
+**If you want this to exist:** star the repository so others can find it, watch it (Releases) to follow the
+results, and run one measurement or take one task. The first 100 custodians and the first merged pull requests
+are credited permanently as [founding contributors](FOUNDERS.md).
+
 **Nauta Sprint #1: Saturday 9 and Sunday 10 January 2027, all time zones.** People and their agents on one
 repository for a weekend: fill the first row of the results table and close the first tasks.
 [Plan and sign-up](https://github.com/nauta-project/nauta/discussions/12).
