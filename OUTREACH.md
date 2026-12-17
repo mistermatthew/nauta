@@ -35,6 +35,18 @@ Status key: *invited* (no answer yet) · *replied* · *joined* (and in what role
 | 2026-12-17 | MIT HAN Lab | Independent measurements of their quantization methods on consumer GPUs, including AMD/Vulkan | email | invited |
 | 2026-12-17 | ML Collective | Independent researchers as contributors and working-group leads | email | invited |
 | 2026-12-17 | Jan | An opt-in way for Jan users to contribute one measurement | email | invited |
+| 2026-12-17 | Jeff Geerling (ai-benchmarks) | Cross-posting results between his repository and ours | email | invited |
+| 2026-12-17 | Phoronix | News tip: replicated llama.cpp benchmarks on consumer GPUs | email | invited |
+| 2026-12-17 | Ting Sun and co-authors (InferGen, WizardQuant) | Lowering their execution plans to ggml | email | **replied**: feasible, three obstacles named; research task #15 |
+| 2026-12-17 | Lemonade (AMD) | Vulkan vs ROCm runs on Radeon to settle the open decode question | email | invited |
+| 2026-12-17 | Latent Space | News tip | email | invited |
+| 2026-12-17 | Console.dev | Tool suggestion | email | invited |
+| 2026-12-17 | Tencent Hunyuan | Replicated measurements of their open models; Chinese evaluation for Gotchi | email | invited |
+| 2026-12-17 | MiniMax | Replicated measurements of their open models; Gotchi design | email | invited |
+| 2026-12-17 | Xiaomi MiMo | Replicated measurements on everyday devices; Gotchi design | email | invited |
+| 2026-12-17 | AI Singapore (SEA-LION) | Southeast Asian evaluation for Gotchi | email | invited |
+| 2026-12-17 | AI4Bharat | Indic evaluation for Gotchi | email | invited |
+| 2026-12-17 | LLM-jp (NII) | Japanese evaluation for Gotchi; replicated measurements | email | invited |
 
 ## Open invitations to everyone
 - Maintainers and working-group leads: [open call](https://github.com/nauta-project/nauta/discussions/1).
@@ -43,4 +55,6 @@ Status key: *invited* (no answer yet) · *replied* · *joined* (and in what role
 - Hugging Face forum thread: [Show and Tell](https://discuss.huggingface.co/t/nauta-project-replicated-measurements-of-local-llm-inference-on-modest-hardware-kit-first-results-replications-wanted/193926).
 
 ## Joined
-Nobody yet. One node (the founder's). The rest of the world is missing.
+- Dino Vitale (@cha0tik): first independent replication, 2x GTX 1080 Ti (see FOUNDERS.md).
+
+The rest of the world is missing.
