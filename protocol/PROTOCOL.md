@@ -19,7 +19,8 @@ where each rule was written after a mistake.
 9. **Reproducible package.** Exact command, engine build hash, model file hash, driver, hardware, raw logs, and,
    when known, the power plan and whether the hardware throttled.
 10. **Replication.** Nothing is "verified" until 3 or more independent nodes reproduce it. Independent means the
-    failure paths do not share one custodian: different owners (node repositories under different accounts),
+    failure paths do not share one custodian: different owners (different GitHub accounts, whether the result is
+    published as a result issue or in a node repository),
     different machines, and an engine binary each node built or downloaded itself. Three results from one owner
     count as one. The same holds for nodes that share one administrator, one machine image or one build script:
     a lab of fifty students on one image is one custodian, however many accounts it uses (suggested by engadi on
