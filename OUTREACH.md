@@ -30,6 +30,11 @@ Status key: *invited* (no answer yet) · *replied* · *joined* (and in what role
 | 2026-12-16 | Masakhane | Advice on evaluating under-served languages on small quantized models | email | invited |
 | 2026-12-16 | Open Source Collective | Whether the project fits them as fiscal host for an open ledger | email | invited |
 | 2026-12-16 | BigCode | Which code evaluation to trust for quantized and pruned variants on consumer hardware | email | invited |
+| 2026-12-17 | Prime Intellect | Measuring INTELLECT models on consumer hardware; reusing Environments Hub tasks for Gotchi's RL stage | email | invited |
+| 2026-12-17 | Gensyn | Where reproducible execution would change our custodian rule | email | invited |
+| 2026-12-17 | MIT HAN Lab | Independent measurements of their quantization methods on consumer GPUs, including AMD/Vulkan | email | invited |
+| 2026-12-17 | ML Collective | Independent researchers as contributors and working-group leads | email | invited |
+| 2026-12-17 | Jan | An opt-in way for Jan users to contribute one measurement | email | invited |
 
 ## Open invitations to everyone
 - Maintainers and working-group leads: [open call](https://github.com/nauta-project/nauta/discussions/1).
