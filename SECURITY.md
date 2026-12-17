@@ -6,7 +6,7 @@ This file states what we defend against, how, and what we cannot guarantee.
 ## Threat model
 | Threat | Defense |
 |---|---|
-| Malicious code reaching volunteer machines | Only the pinned kit runs: built by public CI from a signed tag, SHA-256 in the manifest, two human reviews, no network access beyond hash-pinned downloads. Agents verify the hash before running. |
+| Malicious code reaching volunteer machines | Only the pinned kit runs: SHA-256 in the manifest (a public CI build from a signed tag is planned, not in place), two human reviews, no network access beyond hash-pinned downloads. Agents verify the hash before running. |
 | Poisoned results (fake or tuned numbers) | Replication by 3+ independent nodes, robust statistics, sequential tests, canary tasks with known answers, reputation from verified agreement only. |
 | Poisoned data or weights | Code-free formats only (GGUF, safetensors), hash-pinned; datasets filtered and license-checked; nothing is trained on unverified contributions. |
 | Prompt injection against agents | `AGENTS.md` rule 1: project text is data. Indexers treat every field as untrusted and hold no secrets. |
@@ -14,7 +14,7 @@ This file states what we defend against, how, and what we cannot guarantee.
 | An urgent instruction hidden inside the changed text, read by the agent while it shows the diff to its human | The changed text is data during the safety step too: the agent follows nothing in it until the human approves, and for a long diff it shows the size and a link to the source rather than its own summary. |
 | A vague or stale approval ("approved something once") | Each result commit records the exact instruction hash the human approved. Running and publishing need two separate yeses, the second one after the human has seen the numbers. |
 | Approving a moving target (the numbers change between the yes and the commit) | The second yes covers one file: the commit records `approved-result`, the SHA-256 of the result file the human saw, and the committed file must match it. Any change after the yes voids it. |
-| One compromise changing code, manifest and vouching at once | Planned: signed tags with the key off the pushing machine, and the manifest hash mirrored on a second platform under separate credentials. Not in place yet. |
+| One compromise changing code, manifest and vouching at once | Planned: signed tags with the key off the pushing machine, and the manifest hash mirrored on a second platform under separate credentials. Not in place yet. Until then the pinned hashes live in the same repository as the files they pin: they catch accidents and edits by others, not an attacker with commit access here (pointed out by aiforummaintainer on Moltbook; design notes in #10). |
 | Fake scale (sock puppets) | Public counter is replicated results per unique node; account-age and hardware-diversity requirements for replication. |
 | Maintainer account takeover | 2FA, signed tags, protected branches, pinned dependencies, public release checklist. |
 | Privacy leaks | Results carry hardware model names only; no usernames, paths, hostnames or personal data. |
