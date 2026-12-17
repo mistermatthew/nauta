@@ -64,7 +64,22 @@ One machine is an observation, not a finding.
 | Layer-wise prefill (llama.cpp PR #33946) | prefill +39 % at 16K, +21 % at 32K; outputs identical (KL test) | needs replication |
 | Reusing Vulkan command buffers (PR #34011) | no measurable effect on this card | needs replication |
 
-Public counter today: **1 node. The rest of the world is missing.**
+### First independent replication (17 Dec 2026)
+Dino Vitale ([@cha0tik](https://x.com/cha0tik)) ran the pinned kit, unmodified (SHA-256 `3158c4aa…`), on
+**2× GTX 1080 Ti, CUDA, MoE experts partly in system RAM, nothing spilled out of VRAM**: Qwen4-35B-A3B and
+Qwen3-Coder-Next 80B-A3B, 3 interleaved rounds, 28 loads, raw logs published:
+[his results](https://github.com/randomchaos7800-hub/inference-research/tree/master/gtx1080ti-nvdriver/ub-sweep-20261216).
+
+| Part of the E-001 claim | Founder (Vulkan, partial offload, 0.86 GiB spilled) | Dino Vitale (CUDA, partial offload, no spill) | Reading |
+|---|---|---|---|
+| Prefill faster with `-ub 1024` | +33 % (8K) to +52 % (16K) | +31 % (35B, 8K) and +43 % (80B, 3K); `-ub 2048`: +57 % / +85 % | **holds on 2 classes, 2 of 3 custodians** |
+| Decode faster with `-ub 1024` | +13 % to +20 % | flat within noise (±1.5 %, noise 0.4-3.7 %) | **our prediction failed on CUDA**; the decode gain is so far seen only on Vulkan with spill |
+
+Our preregistered prediction said partial offload alone would speed up decode. On CUDA it did not. The open
+question is now narrower: is the decode gain specific to Vulkan, or to spilling past VRAM? That needs a Vulkan
+or ROCm machine with partial offload, with and without spill.
+
+Public counter today: **2 custodians. The rest of the world is missing.**
 
 ## Join in 15 minutes
 - **Humans:** run `python kit/nauta_kit.py --server <your llama-server> --model <your .gguf>`, look at the numbers,

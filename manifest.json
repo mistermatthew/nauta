@@ -59,7 +59,33 @@
           "cpu_only": "no GPU offload"
         },
         "recorded_not_classed": "GPU model and generation, CPU threads, RAM speed, driver. They travel with the result but do not define a class unless a later experiment preregisters them."
-      }
+      },
+      "observations": [
+        {
+          "custodian": "nauta-project (founder)",
+          "date": "2026-12-16",
+          "class": {
+            "backend": "vulkan",
+            "offload_regime": "partial_offload"
+          },
+          "note": "RX 5500 XT 8 GB; about 0.86 GiB spilled out of VRAM at -ub 1024",
+          "decode": "+13 % to +20 %",
+          "prefill": "+33 % (8K) to +52 % (16K)"
+        },
+        {
+          "custodian": "randomchaos7800-hub (Dino Vitale)",
+          "date": "2026-12-16",
+          "class": {
+            "backend": "cuda",
+            "offload_regime": "partial_offload"
+          },
+          "note": "2x GTX 1080 Ti; nothing spilled (CUDA errors instead of spilling); kit 0.1 unmodified with a 4-setting arm list, 3 rounds",
+          "decode": "flat within noise (within 1.5 %, noise 0.4-3.7 %)",
+          "prefill": "+31 % (35B, 8K), +43 % (80B, 3K); -ub 2048: +57 % / +85 %",
+          "source": "https://github.com/randomchaos7800-hub/inference-research/tree/master/gtx1080ti-nvdriver/ub-sweep-20261216"
+        }
+      ],
+      "status_note": "Prefill gain seen on 2 classes by 2 custodians (needs a third). Decode gain NOT seen on cuda x partial_offload: the preregistered expected_effect failed there. Open: whether the decode gain is specific to Vulkan or to spilling past VRAM."
     },
     {
       "id": "E-002",
