@@ -18,13 +18,15 @@ _BUFFER = re.compile(
 _LAYERS = re.compile(
     _LOADER + r"offloaded\s+(\d+)/(\d+)\s+layers to GPU\s*$"
 )
+_NO_ALLOC = re.compile(r"\bprint_info:\s*no_alloc\s*=\s*([01])\s*$")
 _LOAD_END = re.compile(
     r"\b(?:llama_context:\s+constructing llama_context\b"
     r"|llama_new_context_with_model:\s+n_ctx\s*=)"
 )
 _AUX_BUFFER = re.compile(
-    r"\b(?:llama_context|llama_new_context_with_model|llama_kv_cache(?:_unified)?):\s*"
-    r"(\S+)\s+(?:KV|compute) buffer size\s*=\s*(\d+(?:\.\d+)?)\s+MiB\s*$"
+    r"\b(?:llama_context|llama_new_context_with_model|llama_kv_cache(?:_unified)?"
+    r"|sched_reserve|llama_memory_recurrent):\s*"
+    r"(\S+)\s+(?:KV|compute|RS) buffer size\s*=\s*(\d+(?:\.\d+)?)\s+MiB\s*$"
 )
 _DEVICE_BUFFER = re.compile(
     r"(CUDA|ROCm|HIP|Vulkan|Metal|MTL|SYCL)(?:\d+)?"
@@ -61,8 +63,24 @@ def classify_hardware(log: str) -> HardwareClass:
     host_weights = False
     gpu_auxiliary = False
     complete = False
+    probing = False
+    real_load_seen = False
+    model_report_seen = False
 
     for line in log.splitlines():
+        marker = _NO_ALLOC.search(line)
+        if marker:
+            # llama.cpp emits no_alloc before load_tensors. All evidence,
+            # including context and auxiliary buffers, belongs to that load
+            # until the next explicit marker. Legacy logs omit the marker.
+            probing = marker[1] == "1"
+            if not probing:
+                if real_load_seen or model_report_seen or complete:
+                    return _unknown("Multiple model load reports; provide one startup.")
+                real_load_seen = True
+            continue
+        if probing:
+            continue
         if _LOAD_END.search(line):
             complete = True
         match = _LAYERS.search(line)
@@ -73,6 +91,7 @@ def classify_hardware(log: str) -> HardwareClass:
             if total == 0 or done > total:
                 return _unknown("Invalid layer offload counts.")
             counts = (done, total)
+            model_report_seen = True
         elif re.search(_LOADER + r"offloaded\s+.*layers to GPU", line):
             return _unknown("Unrecognized layer offload count.")
         match = _BUFFER.search(line)
@@ -80,6 +99,7 @@ def classify_hardware(log: str) -> HardwareClass:
             if complete:
                 return _unknown("Multiple model load reports; provide one startup.")
             name, size = match.groups()
+            model_report_seen = True
             if float(size) == 0:
                 continue
             backend = _buffer_backend(name)
@@ -96,6 +116,8 @@ def classify_hardware(log: str) -> HardwareClass:
         if aux and float(aux[2]) > 0 and _buffer_backend(aux[1]) != "cpu":
             gpu_auxiliary = True
 
+    if not model_report_seen:
+        return _unknown("No real model placement report; capture startup with -lv 4.")
     if not complete:
         return _unknown("Model buffer report has no context-construction marker.")
     if len(gpu_backends) > 1:

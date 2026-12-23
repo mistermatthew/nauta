@@ -1,5 +1,6 @@
-"""Synthetic, scrubbed startup excerpts; no GPU execution or benchmark results."""
+"""Startup parser regression tests with synthetic and one published E-001 log."""
 
+from pathlib import Path
 import unittest
 
 from tools.hardware_class import classify_hardware
@@ -124,6 +125,123 @@ class HardwareClassTest(unittest.TestCase):
     def test_unknown_accelerator_use_with_cpu_weights(self):
         log = startup("load_tensors: CPU model buffer size = 1024.00 MiB")
         self.assert_unknown(log + "\nllama_kv_cache: CUDA0 KV buffer size = 128.00 MiB")
+
+    def test_fit_probes_skipped_before_real_load(self):
+        probe = startup(
+            "print_info: no_alloc              = 1",
+            "load_tensors: offloaded 42/42 layers to GPU",
+            "load_tensors: Vulkan0 model buffer size = 0.00 MiB",
+            "load_tensors: Vulkan_Host model buffer size = 0.00 MiB",
+            "load_tensors: CPU model buffer size = 0.00 MiB",
+        ) + "\nsched_reserve: Vulkan0 compute buffer size = 2565.30 MiB"
+        real = startup(
+            "0.42 I print_info: no_alloc = 0",
+            "load_tensors: offloaded 20/42 layers to GPU",
+            "load_tensors: CPU model buffer size = 2048.00 MiB",
+            "load_tensors: Vulkan0 model buffer size = 4096.00 MiB",
+        )
+        self.assert_class("\n".join([probe] * 11 + [real]),
+                          "vulkan", "partial_offload")
+
+    def test_probe_context_and_auxiliary_do_not_contaminate_real_cpu_load(self):
+        probe = startup(
+            "print_info: no_alloc = 1",
+            "load_tensors: offloaded 0/42 layers to GPU",
+            "load_tensors: CPU model buffer size = 0.00 MiB",
+        ) + "\nsched_reserve: Vulkan0 compute buffer size = 2565.30 MiB"
+        real = startup(
+            "print_info: no_alloc = 0",
+            "load_tensors: offloaded 0/42 layers to GPU",
+            "load_tensors: CPU model buffer size = 4096.00 MiB",
+        )
+        self.assert_class(probe + "\n" + real, "cpu", "cpu_only")
+
+    def test_probe_only_is_unknown(self):
+        probe = startup(
+            "print_info: no_alloc = 1",
+            "load_tensors: offloaded 42/42 layers to GPU",
+            "load_tensors: Vulkan0 model buffer size = 0.00 MiB",
+            "load_tensors: CPU model buffer size = 0.00 MiB",
+        )
+        result = classify_hardware(probe)
+        self.assertEqual((result.backend, result.offload_regime),
+                         ("unknown", "unknown"))
+        self.assertIn("-lv 4", result.reason)
+
+    def test_full_vram_after_marked_probe(self):
+        probe = startup(
+            "print_info: no_alloc = 1",
+            "load_tensors: offloaded 10/42 layers to GPU",
+            "load_tensors: Vulkan0 model buffer size = 0.00 MiB",
+            "load_tensors: CPU model buffer size = 0.00 MiB",
+        )
+        real = startup(
+            "print_info: no_alloc = 0",
+            "load_tensors: offloaded 42/42 layers to GPU",
+            "load_tensors: Vulkan0 model buffer size = 8192.00 MiB",
+            "load_tensors: CPU model buffer size = 0.00 MiB",
+        )
+        self.assert_class(probe + "\n" + real, "vulkan", "full_vram")
+
+    def test_unmarked_load_after_probe_is_not_assumed_real(self):
+        probe = startup(
+            "print_info: no_alloc = 1",
+            "load_tensors: offloaded 42/42 layers to GPU",
+            "load_tensors: Vulkan0 model buffer size = 0.00 MiB",
+        )
+        self.assert_unknown(probe + "\n" + startup(
+            "load_tensors: offloaded 42/42 layers to GPU",
+            "load_tensors: Vulkan0 model buffer size = 8192.00 MiB",
+        ))
+
+    def test_two_real_loads_with_probe_between_remain_ambiguous(self):
+        real = startup(
+            "print_info: no_alloc = 0",
+            "load_tensors: offloaded 42/42 layers to GPU",
+            "load_tensors: Vulkan0 model buffer size = 4096.00 MiB",
+        )
+        probe = startup(
+            "print_info: no_alloc = 1",
+            "load_tensors: offloaded 42/42 layers to GPU",
+            "load_tensors: Vulkan0 model buffer size = 0.00 MiB",
+        )
+        self.assert_unknown("\n".join((real, probe, real)))
+
+    def test_current_auxiliary_formats_guard_cpu_only(self):
+        log = startup(
+            "print_info: no_alloc = 0",
+            "load_tensors: offloaded 0/42 layers to GPU",
+            "load_tensors: CPU model buffer size = 4096.00 MiB",
+        )
+        for line in (
+            "sched_reserve: Vulkan0 compute buffer size = 2565.30 MiB",
+            "llama_memory_recurrent: Vulkan0 RS buffer size = 128.00 MiB",
+        ):
+            with self.subTest(line=line):
+                self.assert_unknown(log + "\n" + line)
+
+    def test_zero_or_host_only_auxiliary_does_not_preclude_cpu_only(self):
+        log = startup(
+            "load_tensors: CPU model buffer size = 4096.00 MiB",
+        )
+        for line in (
+            "sched_reserve: Vulkan_Host compute buffer size = 16.00 MiB",
+            "sched_reserve: Vulkan0 compute buffer size = 0.00 MiB",
+            "llama_memory_recurrent: CPU RS buffer size = 128.00 MiB",
+            "llama_memory_recurrent: Vulkan0 RS buffer size = 0.00 MiB",
+        ):
+            with self.subTest(line=line):
+                self.assert_class(log + "\n" + line, "cpu", "cpu_only")
+
+    def test_published_e001_default_verbosity(self):
+        # Use the existing repository fixture; do not copy or emit its contents.
+        fixture = (Path(__file__).resolve().parents[1] / "data" / "nodes"
+                   / "node-0" / "E-001_2026-12-16_logs" / "01_ub512.log")
+        result = classify_hardware(fixture.read_text(encoding="utf-8"))
+        self.assertEqual((result.backend, result.offload_regime),
+                         ("unknown", "unknown"))
+        self.assertEqual(result.reason,
+                         "No real model placement report; capture startup with -lv 4.")
 
     def test_malformed_size_and_reason_does_not_echo_log(self):
         result = classify_hardware(startup("load_tensors: custom-name model buffer size = malformed"))
